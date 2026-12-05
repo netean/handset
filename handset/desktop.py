@@ -1,4 +1,5 @@
 """Desktop integration: notifications with call buttons, and starting at login."""
+import os
 import secrets
 
 from jeepney import MatchRule
@@ -57,7 +58,8 @@ def request_autostart(enable, timeout=600):
             "handle_token": ("s", token),
             "reason": ("s", "Handset runs in the background to show incoming calls."),
             "autostart": ("b", enable),
-            "commandline": ("as", ["handset", "--hidden"]),
+            # An AppImage isn't on PATH: start it from where it is.
+            "commandline": ("as", [os.environ.get("APPIMAGE", "handset"), "--hidden"]),
         }
         with conn.filter(response) as replies:  # set up first: the answer can come at once
             call_method(conn, "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",

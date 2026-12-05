@@ -162,3 +162,10 @@ def test_call_audio_left_alone_until_a_device_is_chosen(setup, monkeypatch):
     assert backend.callQuality == "Wideband (mSBC)"  # shown even when nothing is moved
     backend.setAudioInput("mic")
     assert routed == [("AA:BB:CC:DD:EE:FF", "", "mic")]
+
+
+def test_call_quality_can_be_hidden(setup):
+    backend, _, _ = setup
+    assert backend.showCallQuality  # shown unless turned off
+    backend.setShowCallQuality(False)
+    assert not backend.showCallQuality

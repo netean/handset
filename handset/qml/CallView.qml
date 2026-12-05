@@ -85,7 +85,7 @@ ColumnLayout {
         }
         QQC2.Label {
             Layout.fillWidth: true
-            visible: root.call.state === "active" && text !== ""
+            visible: root.call.state === "active" && text !== "" && (root.backend?.showCallQuality ?? true)
             text: root.backend?.callQuality ?? ""
             horizontalAlignment: Text.AlignHCenter
             font: Kirigami.Theme.smallFont

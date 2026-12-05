@@ -124,6 +124,8 @@ class Backend(QObject):
     audioOutput = Property(str, lambda self: self.settings.value("audioOutput", "", str), notify=audioChanged)
     audioInput = Property(str, lambda self: self.settings.value("audioInput", "", str), notify=audioChanged)
     callQuality = Property(str, lambda self: self._codec, notify=audioChanged)
+    showCallQuality = Property(bool, lambda self: self.settings.value("showCallQuality", True, bool),
+                               notify=audioChanged)
     audioOutputs = Property("QVariantList", lambda self: self._choices("audioOutput", self._outputs),
                             notify=audioChanged)
     audioInputs = Property("QVariantList", lambda self: self._choices("audioInput", self._inputs),
@@ -381,6 +383,11 @@ class Backend(QObject):
     @Slot(str)
     def setAudioOutput(self, name):
         self._choose("audioOutput", name, self._outputs)
+
+    @Slot(bool)
+    def setShowCallQuality(self, show):
+        self.settings.setValue("showCallQuality", show)
+        self.audioChanged.emit()
 
     @Slot(str)
     def setAudioInput(self, name):

@@ -201,8 +201,15 @@ Kirigami.ApplicationWindow {
                 opacity: 0.7
                 text: "Only calls use these. Other sound keeps using the system default. Changes apply to a call in progress too."
             }
+            QQC2.Switch {
+                Kirigami.FormData.label: "Call quality:"
+                text: "Show the Bluetooth codec"
+                checked: root.backend.showCallQuality
+                onToggled: root.backend.setShowCallQuality(checked)
+            }
             QQC2.Label {
-                Kirigami.FormData.label: "Quality:"
+                Kirigami.FormData.label: "In use:"
+                visible: root.backend.showCallQuality
                 Layout.fillWidth: true
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 16
                 wrapMode: Text.Wrap
@@ -214,7 +221,8 @@ Kirigami.ApplicationWindow {
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 16
                 wrapMode: Text.Wrap
                 opacity: 0.7
-                text: "The phone picks the codec, from the ones both it and your PC support. Super-wideband is the best Bluetooth calls allow."
+                visible: root.backend.showCallQuality
+                text: "Shown under the call timer. The phone picks the codec, from the ones both it and your PC support. Super-wideband is the best Bluetooth calls allow."
             }
         }
     }

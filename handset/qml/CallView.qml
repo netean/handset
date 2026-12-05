@@ -83,6 +83,15 @@ ColumnLayout {
             opacity: 0.7
             Accessible.role: Accessible.StaticText
         }
+        QQC2.Label {
+            Layout.fillWidth: true
+            visible: root.call.state === "active" && text !== ""
+            text: root.backend?.callQuality ?? ""
+            horizontalAlignment: Text.AlignHCenter
+            font: Kirigami.Theme.smallFont
+            opacity: 0.6
+            Accessible.name: "Call quality: " + text
+        }
     }
 
     // A second call, e.g. one on hold or waiting while you're talking.

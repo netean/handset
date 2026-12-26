@@ -10,6 +10,7 @@ All notable changes to Handset are listed here. The format follows
 
 - Settings, in the menu, to choose the speaker and microphone calls use instead of the system default. A change applies to a call in progress too.
 - The call screen and Settings show the call's audio quality: narrowband (CVSD), wideband (mSBC) or super-wideband (LC3-SWB). Turn off **Show the Bluetooth codec** in Settings to hide it.
+- A script to build a package for Arch Linux and derivatives such as CachyOS.
 
 ## [0.1.5] - 2026-12-26
 

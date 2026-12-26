@@ -10,7 +10,19 @@ All notable changes to Handset are listed here. The format follows
 
 - Settings, in the menu, to choose the speaker and microphone calls use instead of the system default. A change applies to a call in progress too.
 - The call screen and Settings show the call's audio quality: narrowband (CVSD), wideband (mSBC) or super-wideband (LC3-SWB). Turn off **Show the Bluetooth codec** in Settings to hide it.
-- A guide to setting up PipeWire echo cancellation for speakerphone calls.
+
+## [0.1.5] - 2026-12-26
+
+### Changed
+
+- The Flatpak now runs on KDE 6.12, which includes PySide6, so the download is much smaller.
+
+## [0.1.4] - 2026-12-16
+
+### Added
+
+- Type numbers with the keyboard: digits, * and # press the keypad keys, on the dialer and during a call, and + starts an international number.
+- A guide to setting up PipeWire echo cancellation for speakerphone calls. Thanks to curlysanders.
 
 ## [0.1.3] - 2026-12-02
 

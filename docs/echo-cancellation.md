@@ -56,6 +56,11 @@ permissions. Results depend on your microphone, speakers and room.
    In KDE Plasma's Audio Volume widget, open the menu (☰) and enable **Show Virtual
    Devices** if the echo-cancelled devices are hidden.
 
+If you chose a speaker or microphone in Handset's **Settings**, that choice overrides the
+routing rule above. Pick **Echo-cancelled speakers** and **Echo-cancelled microphone** there
+instead. Once you have chosen a device there, do this rather than going back to **System
+default**, which sends the call to the default devices without echo cancellation.
+
 To check the underlying microphone, find `Echo-Cancel Capture` in the output of
 `pactl list source-outputs`; its `Source` number corresponds to an entry in
 `pactl list short sources`.
